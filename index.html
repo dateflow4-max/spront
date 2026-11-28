@@ -28,6 +28,7 @@
   <a class="mark" id="mark" href="#">Victory Sports Hub</a>
   <div class="hr">
     <button class="don" id="cartbtn" data-pop="cart" aria-label="Cart"><span class="ib"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 8h12l1 12H5zM9 8V6a3 3 0 0 1 6 0v2"/></svg><em id="cartn"></em></span><small>Cart</small></button>
+    <button class="ib" id="srchbtn" aria-label="Search"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg></button>
     <button class="ib" id="menubtn" aria-label="Menu"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
   </div></div></header>
 
@@ -80,13 +81,17 @@
 <button class="hint" id="hint" type="button">Start shopping<i></i></button>
 <div class="dots" id="dots"></div>
 <div class="pop glass" id="cart"><button class="x" aria-label="Close">&times;</button><h3>Your cart</h3><div id="cartlist"></div><div class="ctot"><span>Total</span><b id="ctotal">UGX 0</b></div><a class="btn solid order" id="corder" target="_blank" rel="noopener">Order on WhatsApp</a><p class="role" style="margin-top:10px;font-size:13px">We confirm stock and payment with you on WhatsApp.</p></div>
-<div class="mdl" id="mdl"><div class="mbox glass" id="mbox"></div></div>
+<div class="srch" id="srch" role="dialog" aria-modal="true" aria-label="Search the shop"><div class="sbox">
+  <div class="sbar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg><input id="sq" type="search" placeholder="Search boots, jerseys, balls..." aria-label="Search products" autocomplete="off" enterkeyhint="search"><button class="btn" id="sclose" type="button">Close</button></div>
+  <div class="sres" id="sres"></div>
+</div></div>
+<dialog class="mdl" id="mdl" aria-labelledby="mname"><div class="mbox" id="mbox"></div></dialog>
 <div class="vx" id="veilx"></div>
 <div class="dock"><button class="btn" data-pop="ai">Ask</button><button class="btn wa" data-pop="wa" aria-label="WhatsApp"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3a9 9 0 0 0-7.7 13.6L3 21l4.5-1.2A9 9 0 1 0 12 3z"/><path d="M9 8.5c0 3.5 3 6.5 6.5 6.5l1-1.5-2-1-1 .8c-1-.4-2-1.4-2.4-2.4l.8-1-1-2z"/></svg></button></div>
-<nav class="menu glass" id="menu" aria-label="Menu"><a href="#">Home</a><a href="#/p/football">Football</a><a href="#/p/basketball">Basketball</a><a href="#/p/training">Running and gym</a><a href="#/c/custjersey">Custom jerseys</a><a href="#/p/visit">Visit the shop</a><a href="#/p/deals">Deals</a><a href="#" data-pop="wa">Contact</a>
+<nav class="menu glass" id="menu" aria-label="Menu"><a href="#">Home</a><a href="#" data-search>Search</a><a href="#/p/football">Football</a><a href="#/p/basketball">Basketball</a><a href="#/p/training">Running and gym</a><a href="#/c/custjersey">Custom jerseys</a><a href="#/p/visit">Visit the shop</a><a href="#/p/deals">Deals</a><a href="#" data-pop="wa">Contact</a>
 </nav>
 <form name="prayer" data-netlify="true" hidden><input name="name"><textarea name="request"></textarea><input name="private"></form>
-<div class="page" id="page" role="dialog" aria-modal="true"><button class="btn back" id="back">Back</button><button class="btn cartb" id="cartb2" data-pop="cart" aria-label="Cart">Cart <em id="cartn2"></em></button><div class="pg" id="pg"></div></div>
+<div class="page" id="page" role="dialog" aria-modal="true"><button class="btn back" id="back">Back</button><div class="ptools"><button class="btn srchb" id="srchb2" aria-label="Search"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg></button><button class="btn cartb" id="cartb2" data-pop="cart" aria-label="Cart">Cart <em id="cartn2"></em></button></div><div class="pg" id="pg"></div></div>
 <div class="dove" id="dove" aria-hidden="true"><svg viewBox="0 0 200 130" width="160" height="104">
 <g transform="translate(108,62) scale(.92)"><path d="M0 0 C-4 -26 14 -52 44 -70 C52 -73 61 -70 67 -64 C63 -60 59 -58 57 -56 C65 -52 71 -48 73 -42 C67 -42 61 -40 57 -38 C63 -32 65 -26 63 -20 C55 -24 47 -20 41 -14 C35 -6 21 6 0 0 Z" fill="#e4e4e1" stroke="#0a0a0a" stroke-width="1.1" stroke-linejoin="round"><animateTransform attributeName="transform" type="rotate" values="-6;62;-6" dur=".7s" begin="0.1s" repeatCount="indefinite" calcMode="spline" keyTimes="0;.5;1" keySplines=".4 0 .6 1;.4 0 .6 1"/></path></g>
 <path d="M124 64 C142 60 162 52 176 42 C173 55 171 64 178 76 C162 74 142 74 124 72 Z" fill="#fff" stroke="#0a0a0a" stroke-width="1.1" stroke-linejoin="round"/>
