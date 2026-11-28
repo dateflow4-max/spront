@@ -381,6 +381,38 @@ function route(nav){
   if (k === 'custom') customForm();
   pg.classList.add('open'); pg.scrollTop = 0; document.body.style.overflow = 'hidden'; if (nav) navDepth++;
 }
+// ---------- search across every product and category
+const SIDX = Object.entries(CATS).flatMap(([key, C]) => C.items.map((x, i) => ({key, i, n: x.n, p: x.p, cat: C.t, custom: C.custom, s: (x.n + ' ' + C.t + ' ' + C.lead).toLowerCase()})));
+function runSearch(){
+  const raw = $('#sq').value.trim(), q = raw.toLowerCase(), out = $('#sres');
+  if (!q) {
+    out.innerHTML = '<p class="shint">Popular</p><div class="schips">' + Object.entries(CATS).map(([k, C]) => '<a href="#/c/' + k + '">' + esc(C.t) + '</a>').join('') + '</div>';
+    return;
+  }
+  const words = q.split(/\s+/), hits = SIDX.filter(x => words.every(w => x.s.includes(w)))
+    .sort((a, b) => (b.n.toLowerCase().includes(q) ? 1 : 0) - (a.n.toLowerCase().includes(q) ? 1 : 0)).slice(0, 40);
+  const cats = Object.entries(CATS).filter(([, C]) => words.every(w => C.t.toLowerCase().includes(w)));
+  out.innerHTML = (cats.length ? '<div class="schips">' + cats.map(([k, C]) => '<a href="#/c/' + k + '">' + esc(C.t) + ' &rsaquo;</a>').join('') + '</div>' : '') +
+    (hits.length ? '<p class="shint">' + hits.length + (hits.length === 1 ? ' product' : ' products') + '</p><div class="slist">' + hits.map(x => '<button type="button" class="sitem" data-c="' + x.key + '" data-i="' + x.i + '"><span class="pimg">' + art(x.key, x.i, 0) + '</span><span class="stxt"><b>' + esc(x.n) + '</b><small>' + esc(x.cat) + '</small></span><span class="sp">' + (x.custom ? 'from ' : '') + UGX(x.p) + '</span></button>').join('') + '</div>'
+      : (cats.length ? '' : '<p class="shint">Nothing found for &ldquo;' + esc(raw) + '&rdquo;. Try another word, or ask us on WhatsApp.</p><a class="btn solid order" href="' + waAsk(raw) + '" target="_blank" rel="noopener">Ask on WhatsApp</a>'));
+}
+function openSearch(){ closeAll(); $('#srch').classList.add('open'); document.body.style.overflow = 'hidden'; runSearch(); setTimeout(() => $('#sq').focus(), 60); }
+function closeSearch(){ $('#srch').classList.remove('open'); if (!$('#page').classList.contains('open')) document.body.style.overflow = ''; }
+['#srchbtn', '#srchb2'].forEach(s => $(s).addEventListener('click', e => { e.stopPropagation(); openSearch(); }));
+document.querySelectorAll('[data-search]').forEach(a => a.addEventListener('click', e => { e.preventDefault(); e.stopPropagation(); openSearch(); }));
+$('#sq').addEventListener('input', runSearch);
+$('#sclose').addEventListener('click', closeSearch);
+$('#srch').addEventListener('click', e => {
+  if (e.target === e.currentTarget) return closeSearch();
+  if (e.target.closest('.schips a')) { closeSearch(); return; }
+  const b = e.target.closest('.sitem'); if (!b) return;
+  const key = b.dataset.c, i = +b.dataset.i, h = '#/c/' + key;
+  closeSearch();
+  if (location.hash !== h) location.hash = h;
+  setTimeout(() => showItem(key, i), 80);
+});
+addEventListener('keydown', e => { if (e.key === 'Escape' && $('#srch').classList.contains('open')) closeSearch(); });
+
 $('#back').addEventListener('click', () => { if (navDepth > 0) history.back(); else location.hash = ''; });
 addEventListener('hashchange', () => route(true)); route();
 
