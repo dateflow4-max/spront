@@ -1,0 +1,139 @@
+{
+  "covers": {
+    "balls": "/img/covers/balls.webp",
+    "boots": "/img/covers/boots.webp",
+    "guards": "/img/covers/guards.webp",
+    "jerseys": "/img/covers/jerseys.webp"
+  },
+  "products": {
+    "balls": {
+      "1": [
+        "/img/products/balls/1-1.webp",
+        null,
+        null
+      ],
+      "2": [
+        "/img/products/balls/2-1.webp",
+        null,
+        null
+      ],
+      "3": [
+        "/img/products/balls/3-1.webp",
+        null,
+        null
+      ],
+      "4": [
+        "/img/products/balls/4-1.webp",
+        null,
+        null
+      ],
+      "5": [
+        "/img/products/balls/5-1.webp",
+        null,
+        null
+      ],
+      "6": [
+        "/img/products/balls/6-1.webp",
+        null,
+        null
+      ]
+    },
+    "boots": {
+      "1": [
+        "/img/products/boots/1-1.webp",
+        null,
+        null
+      ],
+      "2": [
+        "/img/products/boots/2-1.webp",
+        null,
+        null
+      ],
+      "3": [
+        "/img/products/boots/3-1.webp",
+        null,
+        null
+      ],
+      "4": [
+        "/img/products/boots/4-1.webp",
+        null,
+        null
+      ],
+      "5": [
+        "/img/products/boots/5-1.webp",
+        null,
+        null
+      ],
+      "6": [
+        "/img/products/boots/6-1.webp",
+        null,
+        null
+      ]
+    },
+    "guards": {
+      "1": [
+        "/img/products/guards/1-1.webp",
+        null,
+        null
+      ],
+      "2": [
+        "/img/products/guards/2-1.webp",
+        null,
+        null
+      ],
+      "3": [
+        "/img/products/guards/3-1.webp",
+        null,
+        null
+      ],
+      "4": [
+        "/img/products/guards/4-1.webp",
+        null,
+        null
+      ],
+      "5": [
+        "/img/products/guards/5-1.webp",
+        null,
+        null
+      ],
+      "6": [
+        "/img/products/guards/6-1.webp",
+        null,
+        null
+      ]
+    },
+    "jerseys": {
+      "1": [
+        "/img/products/jerseys/1-1.webp",
+        null,
+        null
+      ],
+      "2": [
+        "/img/products/jerseys/2-1.webp",
+        null,
+        null
+      ],
+      "3": [
+        "/img/products/jerseys/3-1.webp",
+        null,
+        null
+      ],
+      "4": [
+        "/img/products/jerseys/4-1.webp",
+        null,
+        null
+      ],
+      "5": [
+        "/img/products/jerseys/5-1.webp",
+        null,
+        null
+      ],
+      "6": [
+        "/img/products/jerseys/6-1.webp",
+        null,
+        null
+      ]
+    }
+  },
+  "people": {}
+}

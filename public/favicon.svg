@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="0 0 512 512">
+  <rect width="512" height="512" fill="#09090a"/>
+  <circle cx="256" cy="256" r="220.16" fill="none" stroke="#e0b341" stroke-width="7.168" stroke-opacity="0.88"/>
+  <text x="256" y="356.9664" text-anchor="middle" font-family="'Instrument Serif', Georgia, serif" font-size="296.96" font-weight="400" fill="#e0b341">V</text>
+</svg>

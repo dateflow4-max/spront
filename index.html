@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Victory Sports Hub</title>
+<meta name="description" content="Victory Sports Hub UG at Arua Park Plaza, Kampala. Boots, jerseys, balls, running and gym gear, and custom team kits.">
+<meta name="theme-color" content="#09090a">
+<meta property="og:title" content="Victory Sports Hub UG">
+<meta property="og:description" content="Sporting goods store at Arua Park Plaza, Kampala. Honest advice and custom kits made to order.">
+<meta property="og:type" content="website">
+<meta property="og:image" content="/og-image.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Victory Sports Hub UG">
+<meta name="twitter:description" content="Sporting goods store at Arua Park Plaza, Kampala. Honest advice and custom kits made to order.">
+<meta name="twitter:image" content="/og-image.png">
+<link rel="icon" href="/favicon.ico" sizes="32x32">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+</head>
+<body>
+<canvas id="bg"></canvas>
+<video id="bgv" muted playsinline preload="auto"></video>
+<div class="veil"></div>
+<div class="floor"></div>
+
+<header><div class="hbar" id="hbar">
+  <a class="mark" id="mark" href="#">Victory Sports Hub</a>
+  <div class="hr">
+    <button class="don" id="cartbtn" data-pop="cart" aria-label="Cart"><span class="ib"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 8h12l1 12H5zM9 8V6a3 3 0 0 1 6 0v2"/></svg><em id="cartn"></em></span><small>Cart</small></button>
+    <button class="ib" id="menubtn" aria-label="Menu"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+  </div></div></header>
+
+<main>
+  <section id="hero"><div class="sticky">
+    <div class="heroname" id="name"><h1>Victory Sports Hub</h1><p>Gear up for <span class="rot" id="rot"><span class="w" style="color:#e8590c">football</span></span>,<br>straight from Kampala.</p></div>
+  </div></section>
+
+  <!-- Modules are built from MODS in the script. To use a background, add <img src> or <video src autoplay muted loop playsinline> as the first child of a card. -->
+  <section id="mods"><div class="sticky" id="modstage"></div></section>
+
+  <section id="more"><div class="wrap">
+    <section class="blk"><p class="big">Victory Sports Hub UG is a sporting goods store at Arua Park Plaza, Kampala. Balls, boots, jerseys, caps and shoes from brands like Nike and Adidas, with honest advice and custom kits made to order.</p>
+      <div class="beliefs">
+        <div><h3>The right gear</h3><p>Boots, balls, jerseys and shoes for every sport.</p></div>
+        <div><h3>Honest advice</h3><p>We help you find the right fit, not the dearest one.</p></div>
+        <div><h3>Made for your team</h3><p>Custom jerseys and full kits, printed to order.</p></div>
+      </div></section>
+    <section class="blk"><h2>Shop by sport</h2>
+      <div class="rows">
+        <a href="#/p/football"><h3>Football</h3><p>Jerseys, boots, balls and shin guards.</p></a>
+        <a href="#/p/basketball"><h3>Basketball</h3><p>Balls, court shoes and kits.</p></a>
+        <a href="#/p/training"><h3>Running and gym</h3><p>Running shoes, gym wear, caps and bags.</p></a>
+        <a href="#/c/custjersey"><h3>Custom kits</h3><p>Design a jersey and send it on WhatsApp.</p></a>
+        <a href="#/p/deals"><h3>Deals</h3><p>Weekend offers and team discounts.</p></a>
+      </div></section>
+    <section class="blk"><h2>Visit the shop</h2>
+      <div class="glass visit">
+        <div><b>Where</b><span>Arua Park Plaza, Kampala</span></div>
+        <div><b>Open</b><span>Daily, 9:00 AM to 7:00 PM</span></div>
+        <div><b>Order</b><span>WhatsApp, any time</span></div>
+      </div>
+      <div class="map"><iframe src="https://www.google.com/maps?q=Arua+Park+Plaza+Kampala&output=embed" loading="lazy" referrerpolicy="no-referrer-when-downgrade" title="Map to Victory Sports Hub"></iframe></div>
+      <a class="btn" href="https://www.google.com/maps/search/?api=1&query=Arua+Park+Plaza+Kampala" target="_blank" rel="noopener">Open in Google Maps</a></section>
+    <section class="blk" id="give"><h2>Order</h2>
+      <p>Orders go through WhatsApp for now. Message us the item, size and colour, and we confirm the price and pick-up or delivery.</p>
+      <a class="btn solid order" href="https://wa.me/256700000001?text=Hi%20Victory%20Sports%20Hub" target="_blank" rel="noopener">Order on WhatsApp</a></section>
+    <footer>Victory Sports Hub UG, Arua Park Plaza, Kampala. <a href="#/p/visit">Find the shop</a>.</footer>
+  </div></section>
+</main>
+
+<div class="pop glass" id="wa"><button class="x" aria-label="Close">&times;</button><h3>Contact us on WhatsApp</h3>
+  <div class="contact"><span>Sales<small>Prices, sizes and orders</small></span><a class="btn solid" href="https://wa.me/256700000001" target="_blank" rel="noopener">Chat</a></div>
+  <div class="contact"><span>Custom orders<small>Jerseys and team kits</small></span><a class="btn solid" href="https://wa.me/256700000002" target="_blank" rel="noopener">Chat</a></div>
+</div>
+<div class="pop glass" id="ai"><button class="x" aria-label="Close">&times;</button><h3>Ask the shop</h3>
+  <div id="msgs"><div class="m">Hi, ask me about sizes, custom jerseys, opening hours or where to find us.</div></div>
+  <div class="row"><input id="q" placeholder="Type your question" aria-label="Your question"><button class="btn solid" id="send">Send</button></div>
+</div>
+<button class="hint" id="hint" type="button">Start shopping<i></i></button>
+<div class="dots" id="dots"></div>
+<div class="pop glass" id="cart"><button class="x" aria-label="Close">&times;</button><h3>Your cart</h3><div id="cartlist"></div><div class="ctot"><span>Total</span><b id="ctotal">UGX 0</b></div><a class="btn solid order" id="corder" target="_blank" rel="noopener">Order on WhatsApp</a><p class="role" style="margin-top:10px;font-size:13px">We confirm stock and payment with you on WhatsApp.</p></div>
+<div class="mdl" id="mdl"><div class="mbox glass" id="mbox"></div></div>
+<div class="vx" id="veilx"></div>
+<div class="dock"><button class="btn" data-pop="ai">Ask</button><button class="btn wa" data-pop="wa" aria-label="WhatsApp"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3a9 9 0 0 0-7.7 13.6L3 21l4.5-1.2A9 9 0 1 0 12 3z"/><path d="M9 8.5c0 3.5 3 6.5 6.5 6.5l1-1.5-2-1-1 .8c-1-.4-2-1.4-2.4-2.4l.8-1-1-2z"/></svg></button></div>
+<nav class="menu glass" id="menu" aria-label="Menu"><a href="#">Home</a><a href="#/p/football">Football</a><a href="#/p/basketball">Basketball</a><a href="#/p/training">Running and gym</a><a href="#/c/custjersey">Custom jerseys</a><a href="#/p/visit">Visit the shop</a><a href="#/p/deals">Deals</a><a href="#" data-pop="wa">Contact</a>
+</nav>
+<form name="prayer" data-netlify="true" hidden><input name="name"><textarea name="request"></textarea><input name="private"></form>
+<div class="page" id="page" role="dialog" aria-modal="true"><button class="btn back" id="back">Back</button><button class="btn cartb" id="cartb2" data-pop="cart" aria-label="Cart">Cart <em id="cartn2"></em></button><div class="pg" id="pg"></div></div>
+<div class="dove" id="dove" aria-hidden="true"><svg viewBox="0 0 200 130" width="160" height="104">
+<g transform="translate(108,62) scale(.92)"><path d="M0 0 C-4 -26 14 -52 44 -70 C52 -73 61 -70 67 -64 C63 -60 59 -58 57 -56 C65 -52 71 -48 73 -42 C67 -42 61 -40 57 -38 C63 -32 65 -26 63 -20 C55 -24 47 -20 41 -14 C35 -6 21 6 0 0 Z" fill="#e4e4e1" stroke="#0a0a0a" stroke-width="1.1" stroke-linejoin="round"><animateTransform attributeName="transform" type="rotate" values="-6;62;-6" dur=".7s" begin="0.1s" repeatCount="indefinite" calcMode="spline" keyTimes="0;.5;1" keySplines=".4 0 .6 1;.4 0 .6 1"/></path></g>
+<path d="M124 64 C142 60 162 52 176 42 C173 55 171 64 178 76 C162 74 142 74 124 72 Z" fill="#fff" stroke="#0a0a0a" stroke-width="1.1" stroke-linejoin="round"/>
+<path d="M150 62 L171 55 M150 68 L173 66" stroke="#0a0a0a" stroke-opacity=".35" stroke-width="1"/>
+<path d="M44 58 C44 47 53 41 63 44 C76 47 94 51 114 57 C126 61 134 65 134 69 C120 77 98 79 80 75 C62 72 44 69 44 58 Z" fill="#fff" stroke="#0a0a0a" stroke-width="1.1" stroke-linejoin="round"/>
+<path d="M44 53 L29 57 L45 60 Z" fill="#555"/><circle cx="52" cy="52" r="1.6" fill="#0a0a0a"/>
+<path d="M30 57 C22 60 14 61 6 58" stroke="#2b8a3e" stroke-width="1.6" fill="none" stroke-linecap="round"/>
+<ellipse cx="17" cy="57" rx="5" ry="2.2" fill="#2b8a3e" transform="rotate(-25 17 57)"/><ellipse cx="11" cy="62" rx="5" ry="2.2" fill="#2b8a3e" transform="rotate(25 11 62)"/><ellipse cx="23" cy="63" rx="5" ry="2.2" fill="#2b8a3e" transform="rotate(35 23 63)"/>
+<g transform="translate(100,64)"><path d="M0 0 C-4 -26 14 -52 44 -70 C52 -73 61 -70 67 -64 C63 -60 59 -58 57 -56 C65 -52 71 -48 73 -42 C67 -42 61 -40 57 -38 C63 -32 65 -26 63 -20 C55 -24 47 -20 41 -14 C35 -6 21 6 0 0 Z" fill="#fff" stroke="#0a0a0a" stroke-width="1.1" stroke-linejoin="round"><animateTransform attributeName="transform" type="rotate" values="-6;62;-6" dur=".7s" repeatCount="indefinite" calcMode="spline" keyTimes="0;.5;1" keySplines=".4 0 .6 1;.4 0 .6 1"/></path></g>
+</svg></div>
+
+<script type="module" src="/src/main.js"></script>
+</body>
+</html>
