@@ -1,8 +1,48 @@
 /* Additive styles for real photos (full colour) and PWA install banner */
 .card img {
   filter: none;
-  transition: transform 0.55s cubic-bezier(0.16, 1, 0.3, 1);
+  z-index: 0;
+  transition: transform 0.55s cubic-bezier(0.16, 1, 0.3, 1), filter 0.35s ease;
   will-change: transform;
+}
+
+/* Ensure strong readability over real photos */
+.card::before {
+  z-index: 1;
+  background: linear-gradient(to top, rgba(9, 9, 10, 0.94) 0%, rgba(9, 9, 10, 0.72) 42%, rgba(9, 9, 10, 0.25) 75%, transparent 100%) !important;
+}
+
+.card:hover::before {
+  background: linear-gradient(to top, rgba(9, 9, 10, 0.97) 0%, rgba(9, 9, 10, 0.8) 48%, rgba(9, 9, 10, 0.35) 80%, transparent 100%) !important;
+}
+
+.card b {
+  position: relative;
+  z-index: 2;
+  color: #ffffff !important;
+  text-shadow: 0 2px 8px rgba(0, 0, 0, 0.9), 0 0 20px rgba(0, 0, 0, 0.8);
+  letter-spacing: 0.01em;
+  transition: transform 0.35s cubic-bezier(0.16, 1, 0.3, 1), color 0.3s ease;
+}
+
+.card span {
+  position: relative;
+  z-index: 2;
+  color: rgba(244, 239, 227, 0.95) !important;
+  text-shadow: 0 1px 6px rgba(0, 0, 0, 0.95), 0 0 12px rgba(0, 0, 0, 0.85);
+  font-weight: 500;
+  transition: transform 0.35s cubic-bezier(0.16, 1, 0.3, 1), color 0.3s ease;
+}
+
+.card:hover b {
+  color: #fff8e6 !important;
+  transform: translateY(-2px);
+  text-shadow: 0 2px 12px rgba(0, 0, 0, 0.95), 0 0 24px rgba(224, 179, 65, 0.45);
+}
+
+.card:hover span {
+  color: #ffffff !important;
+  transform: translateY(-2px);
 }
 
 .card:hover img {
