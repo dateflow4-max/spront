@@ -141,7 +141,7 @@ let cur = 0;
   requestAnimationFrame(render);
 })();
 
-const closeAll = () => { ['wa', 'ai', 'menu', 'cart'].forEach(k => $('#' + k).classList.remove('open')); $('#mdl').classList.remove('open'); };
+const closeAll = () => { ['wa', 'ai', 'menu', 'cart'].forEach(k => $('#' + k).classList.remove('open')); closeModal(); };
 document.querySelectorAll('[data-pop]').forEach(b => b.addEventListener('click', e => {
   e.preventDefault(); e.stopPropagation();
   const el = $('#' + b.dataset.pop), was = el.classList.contains('open');
@@ -151,7 +151,7 @@ document.querySelectorAll('.x').forEach(x => x.addEventListener('click', closeAl
 document.querySelectorAll('.menu a:not([data-pop])').forEach(a => a.addEventListener('click', closeAll));
 document.addEventListener('click', e => { if (!e.target.closest('.pop,.dock,.menu,.mdl')) closeAll(); });
 addEventListener('keydown', e => { if (e.key === 'Escape') closeAll(); });
-$('#menubtn').addEventListener('click', e => { e.stopPropagation(); closeAll(); $('#menu').classList.add('open'); });
+$('#menubtn').addEventListener('click', e => { e.stopPropagation(); const wasOpen = $('#menu').classList.contains('open'); closeAll(); if (!wasOpen) $('#menu').classList.add('open'); });
 
 // scroll reveal for everything after the modules
 const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }), {threshold: .15});
@@ -271,11 +271,11 @@ function showItem(key, i){
   MS = {key, i, C, n: x.n, p: x.p, size: sz[0] || '', col: COL[1], trim: COL[0], name: '', num: '', view: 0};
   const old = $('#mbox'), mb = old.cloneNode(false); old.replaceWith(mb);
   const sw = id => '<div class="chips" id="' + id + '">' + COL.map((c, j) => '<span class="sw' + (j === (id === 'mcol' ? 1 : 0) ? ' sel' : '') + '" data-n="' + c[0] + '" data-h="' + c[1] + '" style="background:' + c[1] + '" title="' + c[0] + '"></span>').join('') + '</div>';
-  mb.innerHTML = '<button class="x" aria-label="Close">&times;</button><div class="mleft"><div class="mimg" id="mimg"></div>' + (C.custom ? '' : '<div class="mth">' + [0, 1, 2].map(v => '<button type="button" class="th' + (v ? '' : ' sel') + '" data-view="' + v + '" aria-label="View ' + (v + 1) + '">' + art(key, i, v) + '</button>').join('') + '</div>') + '</div><div class="mbody"><h3>' + x.n + '</h3><p class="mprice" id="mp"></p><p class="dimp">' + C.lead + '</p>' +
+  mb.innerHTML = '<div class="mhead"><h2 id="mname">' + x.n + '</h2><button class="x" type="button" aria-label="Close product details" autofocus>&times;</button></div><div class="mcontent"><div class="mleft"><div class="mimg" id="mimg"></div>' + (C.custom ? '' : '<div class="mth">' + [0, 1, 2].map(v => '<button type="button" class="th' + (v ? '' : ' sel') + '" data-view="' + v + '" aria-label="View ' + (v + 1) + '">' + art(key, i, v) + '</button>').join('') + '</div>') + '</div><div class="mbody"><p class="mprice" id="mp"></p><p class="dimp">' + C.lead + '</p>' +
     (sz.length ? '<small>Size</small><div class="chips" id="msz">' + sz.map((s, j) => '<button type="button"' + (j ? '' : ' class="sel"') + ' data-v="' + s + '">' + s + '</button>').join('') + '</div>' : '') +
     (noCol ? '' : '<small>Colour</small>' + sw('mcol')) + (C.custom && shirt ? '<small>Trim colour</small>' + sw('mtrim') : '') +
     (C.custom ? '<small>Name and number (optional)</small><div class="c3"><input id="mnm" maxlength="12" placeholder="Name"><input id="mnu" maxlength="2" inputmode="numeric" placeholder="No."></div><div class="tiers" id="mt"></div>' : '') +
-    '<small>Quantity</small><div class="cq big"><button type="button" data-d="-1">&minus;</button><input id="mq" value="1" inputmode="numeric" aria-label="Quantity"><button type="button" data-d="1">+</button></div><button class="btn solid" id="madd" type="button">Add to cart</button></div>';
+    '<small>Quantity</small><div class="cq big"><button type="button" data-d="-1" aria-label="Decrease quantity">&minus;</button><input id="mq" value="1" inputmode="numeric" aria-label="Quantity"><button type="button" data-d="1" aria-label="Increase quantity">+</button></div><button class="btn solid" id="madd" type="button">Add to cart</button></div></div>';
   const q = () => Math.max(1, Math.min(500, parseInt($('#mq').value) || 1));
   const upd = () => {
     const n = q(), u = unit(MS.p, n, C.custom);
@@ -297,9 +297,9 @@ function showItem(key, i){
     upd();
   });
   mb.addEventListener('input', e => { if (e.target.id === 'mnm') MS.name = e.target.value; if (e.target.id === 'mnu') MS.num = e.target.value.replace(/\D/g, ''); upd(); });
-  upd(); $('#mdl').classList.add('open');
+  upd(); if (!$('#mdl').open) $('#mdl').showModal();
 }
-function closeModal(){ $('#mdl').classList.remove('open'); }
+function closeModal(){ if ($('#mdl').open) $('#mdl').close(); }
 $('#mdl').addEventListener('click', e => { if (e.target === e.currentTarget) closeModal(); });
 const CART = (() => { try { return JSON.parse(localStorage.getItem('vshcart') || '[]'); } catch (e) { return []; } })();
 function renderCart(){
